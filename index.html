@@ -47,13 +47,12 @@
 
     try {
       const snap = await getDocs(collection(db, "Students"));
-      list.textContent = "Found " + snap.size + " documents. ";
+      list.textContent = "v2 | project: " + db.app.options.projectId + " | documents found: " + snap.size + " | ";
       snap.forEach(doc => {
         const li = document.createElement("li");
         li.textContent = doc.data().name;
         list.appendChild(li);
       });
-      if (snap.empty) list.textContent = "No students found";
     } catch (e) {
       list.textContent = "Error: " + e.message;
     }
