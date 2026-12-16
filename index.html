@@ -47,7 +47,7 @@
 
     try {
       const snap = await getDocs(collection(db, "Students"));
-      list.textContent = "";
+      list.textContent = "Found " + snap.size + " documents. ";
       snap.forEach(doc => {
         const li = document.createElement("li");
         li.textContent = doc.data().name;
