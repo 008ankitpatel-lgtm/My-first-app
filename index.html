@@ -1,19 +1,62 @@
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; background: #fff7ec; margin: 0; }
+    .header { background: #1a73e8; color: white; padding: 16px; text-align: center; }
+    .card { background: white; margin: 16px; padding: 16px;
+            border-radius: 12px; box-shadow: 0 2px 6px #0003; }
+    button { background: #e8731a; color: white; border: 0;
+             padding: 12px 20px; border-radius: 8px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>R.B.S. CONVENT SCHOOL</h1>
+    <p>Pithanpur, Badi-Bareli | Session 2026-27</p>
+  </div>
 
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyCiAN5pJ4euNdBxaTuQoIKpsW-dnCeuxcA",
-    authDomain: "rbs-practice.firebaseapp.com",
-    projectId: "rbs-practice",
-    storageBucket: "rbs-practice.firebasestorage.app",
-    messagingSenderId: "528058903749",
-    appId: "1:528058903749:web:647a668d6ecee1a98054ac"
-  };
+  <div class="card">
+    <h2>Today's Attendance</h2>
+    <p>Class: Nursery</p>
+    <button>Mark Attendance</button>
+  </div>
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-</script>
+  <div class="card">
+    <h2>Students (from Firestore)</h2>
+    <ul id="list">Loading...</ul>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCiAN5pJ4euNdBxaTuQoIKpsW-dnCeuxcA",
+      authDomain: "rbs-practice.firebaseapp.com",
+      projectId: "rbs-practice",
+      storageBucket: "rbs-practice.firebasestorage.app",
+      messagingSenderId: "528058903749",
+      appId: "1:528058903749:web:647a668d6ecee1a98054ac"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const list = document.getElementById("list");
+
+    try {
+      const snap = await getDocs(collection(db, "Students"));
+      list.textContent = "";
+      snap.forEach(doc => {
+        const li = document.createElement("li");
+        li.textContent = doc.data().name;
+        list.appendChild(li);
+      });
+      if (snap.empty) list.textContent = "No students found";
+    } catch (e) {
+      list.textContent = "Error: " + e.message;
+    }
+  </script>
+</body>
+</html>
